@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Link, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import Seo from "@/components/Seo";
@@ -35,6 +35,7 @@ import {
   LogOut,
   GitBranch,
   Puzzle,
+  Globe,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -114,7 +115,18 @@ function AdminSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        <div className="mt-auto p-4">
+        <div className="mt-auto p-4 space-y-1">
+          <Button
+            variant="ghost"
+            size="sm"
+            asChild
+            className="w-full justify-start text-muted-foreground hover:text-foreground"
+          >
+            <Link to="/" title="View public site">
+              <Globe className="mr-2 h-4 w-4" />
+              {!collapsed && "View Public Site"}
+            </Link>
+          </Button>
           <Button
             variant="ghost"
             size="sm"

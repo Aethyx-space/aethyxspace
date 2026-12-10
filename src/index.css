@@ -191,3 +191,11 @@ html {
   height: 0;
 }
 
+
+/* Admin "back to dashboard" bar (AdminReturnBar) */
+html.has-admin-bar {
+  --admin-bar-h: 2rem;
+}
+html.has-admin-bar body {
+  padding-top: var(--admin-bar-h);
+}

@@ -240,7 +240,7 @@ const PortalLayout = () => {
       <Seo title="Client Portal | Aethyx" description="Aethyx client portal." noindex />
       <div className="min-h-screen flex w-full bg-transparent">
         {isViewingAsAdmin && profile && (
-          <div className="fixed top-0 left-0 right-0 z-50 bg-amber-500 text-black text-sm px-4 py-2 flex items-center justify-between">
+          <div className="fixed top-[var(--admin-bar-h,0px)] left-0 right-0 z-50 bg-amber-500 text-black text-sm px-4 py-2 flex items-center justify-between">
             <span>Viewing as {profile.full_name} — read-only</span>
             <a href={`/admin/clients/${profile.id}`} className="font-medium underline">Exit</a>
           </div>

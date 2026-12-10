@@ -42,7 +42,7 @@ const Header = () => {
       {/* Full-width banner as background with navigation */}
       <div 
         ref={bannerRef} 
-        className="fixed top-0 left-0 right-0 z-40 bg-background"
+        className="fixed top-[var(--admin-bar-h,0px)] left-0 right-0 z-40 bg-background"
       >
         <div 
           className="relative overflow-hidden h-[120px] md:h-[180px] lg:h-[220px] border-b-2 border-sage/30"
