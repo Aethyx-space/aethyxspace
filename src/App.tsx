@@ -9,6 +9,7 @@ import GlobalBackground from "@/components/GlobalBackground";
 import ScrollToTop from "@/components/ScrollToTop";
 import PageViewTracker from "@/components/PageViewTracker";
 import AdminRoute from "@/components/AdminRoute";
+import AdminReturnBar from "@/components/AdminReturnBar";
 import ClientRoute from "@/components/ClientRoute";
 import BountyRoute from "@/components/BountyRoute";
 import CookieConsent from "@/components/CookieConsent";
@@ -92,6 +93,7 @@ const App = () => (
         <AuthProvider>
           <ScrollToTop />
           <PageViewTracker />
+          <AdminReturnBar />
           <GlobalBackground />
           <div className="relative z-10">
           <Suspense fallback={<RouteFallback />}>
