@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, PawPrint, type LucideIcon } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AdSlot from "@/components/AdSlot";
@@ -22,7 +22,41 @@ import reRetreatsLogo from "@/assets/portfolio/re-retreats-wellness-brand-logo.s
 import kokopelliLogo from "@/assets/portfolio/kokopelli-restaurant-brand-logo.png";
 import vibeshiftToAethyx from "@/assets/portfolio/studio-rebrand-vibe-shift-to-aethyx.jpg";
 
-const projects = [
+type Project = {
+  title: string;
+  tagline: string;
+  subtitle: string;
+  description: string;
+  url: string;
+  /** Overrides the default "Visit Live Site" link text */
+  linkLabel?: string;
+  /** Logo or hero shown on the card */
+  cardImage?: string;
+  /** Fallback icon when there is no card image or screenshot */
+  icon?: LucideIcon;
+  images: { src: string; alt: string }[];
+};
+
+const projects: Project[] = [
+  {
+    title: "Passion Fur Pets",
+    tagline: "Custom App Development",
+    subtitle: "Grooming Salon Management",
+    description: "A custom salon management app for a two-location dog grooming business. Booking across both shops, client and pet profiles, a drag-and-drop calendar with Google Calendar sync, check-in and checkout, automatic pickup texts with the pet's name and price, and a P&L dashboard with receipt uploads — built around how the salon actually runs.",
+    url: "https://passionfurpetsri.com",
+    linkLabel: "Visit Business Website",
+    icon: PawPrint,
+    images: [],
+  },
+  {
+    title: "PourNoGravy",
+    tagline: "Launched • E-commerce",
+    subtitle: "Bartender-Themed Apparel",
+    description: "A custom e-commerce storefront for bartender-inspired apparel, built with React and Supabase and integrated with Stripe checkout and Resend email.",
+    url: "https://pournogravy.com",
+    cardImage: pournographyLogo,
+    images: [],
+  },
   {
     title: "Rē Retreats",
     tagline: "rēset • rēstore • rēimagine",
@@ -71,7 +105,7 @@ const Portfolio = () => {
     <div className="min-h-screen bg-transparent text-foreground">
       <Seo
         title="Portfolio — Aethyx Web Design Case Studies"
-        description="Selected work from Aethyx — wellness retreat brands, hospitality websites, and full brand evolutions. Real projects with real results."
+        description="Selected work from Aethyx — custom business apps, wellness retreat brands, hospitality websites, and full brand evolutions. Real projects with real results."
         path="/portfolio"
         jsonLd={breadcrumb([
           { name: "Home", path: "/" },
@@ -84,7 +118,7 @@ const Portfolio = () => {
         <div className="max-w-6xl mx-auto">
           <h1 className="font-display text-4xl md:text-6xl text-center mb-4">Portfolio</h1>
           <p className="text-center text-muted-foreground text-lg mb-20 max-w-2xl mx-auto">
-            Real projects. Real results. Every site built with intention.
+            Real projects. Real results. Every project built with intention.
           </p>
 
           {/* Project Cards Grid — 3-up on desktop, centered when fewer than 3 fill the row */}
@@ -92,15 +126,22 @@ const Portfolio = () => {
             {projects.map((project, i) => (
               <div key={project.title} className="glass-card overflow-hidden group w-full max-w-md">
                 <div className="aspect-video overflow-hidden bg-gradient-to-br from-primary/10 via-background to-background flex items-center justify-center p-6">
-                  <img
-                    src={(project as any).cardImage || project.images[0].src}
-                    alt={project.title}
-                    className={
-                      (project as any).cardImage
-                        ? "max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
-                        : "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    }
-                  />
+                  {project.cardImage || project.images[0] ? (
+                    <img
+                      src={project.cardImage || project.images[0].src}
+                      alt={project.cardImage ? `${project.title} logo` : project.images[0].alt}
+                      className={
+                        project.cardImage
+                          ? "max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
+                          : "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      }
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center gap-3 text-primary group-hover:scale-105 transition-transform duration-500">
+                      {project.icon && <project.icon className="h-12 w-12" aria-hidden="true" />}
+                      <span className="font-display text-xl text-center">{project.title}</span>
+                    </div>
+                  )}
                 </div>
                 <div className="p-6">
                   <p className="text-primary text-xs tracking-widest uppercase mb-1">{project.tagline}</p>
@@ -117,7 +158,7 @@ const Portfolio = () => {
                   <div className="px-6 pb-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-300">
                     <p className="text-muted-foreground text-sm leading-relaxed">{project.description}</p>
                     <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary text-sm hover:text-primary/80 transition-colors">
-                      <ExternalLink className="h-3.5 w-3.5" /> Visit Live Site
+                      <ExternalLink className="h-3.5 w-3.5" /> {project.linkLabel ?? "Visit Live Site"}
                     </a>
                   </div>
                 )}
@@ -131,9 +172,8 @@ const Portfolio = () => {
               <p className="text-primary text-xs tracking-[0.3em] uppercase mb-2">In the Studio</p>
               <h2 className="font-display text-3xl md:text-4xl">Launching Soon</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 gap-8 max-w-xl mx-auto">
               {[
-                { title: "PourNoGravy", url: "https://pournogravy.com", logo: pournographyLogo, alt: "PourNoGravy logo" },
                 { title: "Ahearn Recovery", url: "https://ahearnrecovery.com", logo: ahearnLogo, alt: "Ahearn Recovery logo" },
               ].map((item) => (
                 <div key={item.title} className="glass-card overflow-hidden group relative">
