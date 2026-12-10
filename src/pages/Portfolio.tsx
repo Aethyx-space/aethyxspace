@@ -21,6 +21,12 @@ import pournographyLogo from "@/assets/portfolio/pournography-cocktail-brand-log
 import reRetreatsLogo from "@/assets/portfolio/re-retreats-wellness-brand-logo.svg";
 import kokopelliLogo from "@/assets/portfolio/kokopelli-restaurant-brand-logo.png";
 import vibeshiftToAethyx from "@/assets/portfolio/studio-rebrand-vibe-shift-to-aethyx.jpg";
+import pfpCard from "@/assets/portfolio/passion-fur-pets-grooming-app-card.jpg";
+import pfpCalendar from "@/assets/portfolio/passion-fur-pets-grooming-app-calendar.jpg";
+import pfpCheckout from "@/assets/portfolio/passion-fur-pets-grooming-app-checkout.jpg";
+import pfpPortal from "@/assets/portfolio/passion-fur-pets-grooming-app-portal.jpg";
+import pfpEmails from "@/assets/portfolio/passion-fur-pets-grooming-app-emails.jpg";
+import pfpMenu from "@/assets/portfolio/passion-fur-pets-grooming-app-menu.jpg";
 
 type Project = {
   title: string;
@@ -32,6 +38,10 @@ type Project = {
   linkLabel?: string;
   /** Logo or hero shown on the card */
   cardImage?: string;
+  /** Fill the card with the card image (screenshot collages) instead of fitting a logo */
+  cardImageCover?: boolean;
+  /** Show screenshot thumbnails (with lightbox) inside the case study */
+  showGallery?: boolean;
   /** Fallback icon when there is no card image or screenshot */
   icon?: LucideIcon;
   images: { src: string; alt: string }[];
@@ -45,8 +55,17 @@ const projects: Project[] = [
     description: "A custom salon management app for a two-location dog grooming business. Booking across both shops, client and pet profiles, a drag-and-drop calendar with Google Calendar sync, check-in and checkout, automatic pickup texts with the pet's name and price, and a P&L dashboard with receipt uploads — built around how the salon actually runs.",
     url: "https://passionfurpetsri.com",
     linkLabel: "Visit Business Website",
+    cardImage: pfpCard,
+    cardImageCover: true,
+    showGallery: true,
     icon: PawPrint,
-    images: [],
+    images: [
+      { src: pfpCalendar, alt: "Drag-and-drop grooming calendar showing both salon locations" },
+      { src: pfpCheckout, alt: "Per-location checkout with open checks and cash drawer" },
+      { src: pfpPortal, alt: "Client portal where pet parents request appointments" },
+      { src: pfpEmails, alt: "Automatic email settings for confirmations, reminders and rebooking" },
+      { src: pfpMenu, alt: "Staff menu for scheduling, payroll, tips and expenses" },
+    ],
   },
   {
     title: "PourNoGravy",
@@ -125,13 +144,13 @@ const Portfolio = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
             {projects.map((project, i) => (
               <div key={project.title} className="glass-card overflow-hidden group w-full max-w-md">
-                <div className="aspect-video overflow-hidden bg-gradient-to-br from-primary/10 via-background to-background flex items-center justify-center p-6">
+                <div className={`aspect-video overflow-hidden bg-gradient-to-br from-primary/10 via-background to-background flex items-center justify-center ${project.cardImageCover ? "" : "p-6"}`}>
                   {project.cardImage || project.images[0] ? (
                     <img
                       src={project.cardImage || project.images[0].src}
                       alt={project.cardImage ? `${project.title} logo` : project.images[0].alt}
                       className={
-                        project.cardImage
+                        project.cardImage && !project.cardImageCover
                           ? "max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
                           : "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       }
@@ -158,6 +177,7 @@ const Portfolio = () => {
                   <div className="px-6 pb-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-300">
                     <p className="text-muted-foreground text-sm leading-relaxed">{project.description}</p>
                     <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary text-sm hover:text-primary/80 transition-colors">
+                      {project.showGallery && <LightboxGallery images={project.images} />}
                       <ExternalLink className="h-3.5 w-3.5" /> {project.linkLabel ?? "Visit Live Site"}
                     </a>
                   </div>
